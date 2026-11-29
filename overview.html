@@ -519,6 +519,134 @@ img {
     padding-top: 15px;
 }
 
+/* TESTIMONIALS */
+
+.testimonials {
+    padding: 80px 7%;
+    background: #f0efe8;
+}
+
+.testimonials h2 {
+    font-family: Manrope;
+    font-size: 30px;
+    letter-spacing: -1px;
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.testimonial {
+    background: white;
+    padding: 26px;
+    border-radius: 6px;
+    box-shadow: 0 8px 24px #0001;
+}
+
+.testimonial .stars {
+    color: #e66b36;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.testimonial p {
+    font-size: 14px;
+    color: #4a4f48;
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+
+.testimonial .author {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.testimonial .author .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e66b36;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.testimonial .author b {
+    font-size: 13px;
+    display: block;
+}
+
+.testimonial .author small {
+    font-size: 11px;
+    color: #777d76;
+}
+
+/* TRUST BADGES */
+
+.trust {
+    padding: 40px 7%;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-top: 1px solid #e5e5dd;
+    border-bottom: 1px solid #e5e5dd;
+    background: white;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4a4f48;
+}
+
+.trust-item .icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fce6d9;
+    color: #e66b36;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+/* BACK TO TOP */
+
+.back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e66b36;
+    color: white;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px #e66b3666;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+    z-index: 50;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
 /* RESPONSIVE DESIGN */
 
 @media(max-width: 1100px) {
@@ -923,6 +1051,80 @@ Less planning.<br>
 </div>
 </section>
 
+<!-- TRUST BADGES -->
+
+<section class="trust">
+
+<div class="trust-item">
+    <span class="icon">🛡</span>
+    <span>Verified vehicles</span>
+</div>
+
+<div class="trust-item">
+    <span class="icon">💳</span>
+    <span>Transparent pricing</span>
+</div>
+
+<div class="trust-item">
+    <span class="icon">📞</span>
+    <span>24/7 support</span>
+</div>
+
+<div class="trust-item">
+    <span class="icon">⚡</span>
+    <span>Instant booking</span>
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+
+<h2>What riders say</h2>
+
+<div class="testimonial-grid">
+
+<div class="testimonial">
+    <div class="stars">★★★★★</div>
+    <p>"Booked a car for a weekend trip. Smooth process, great price, and the vehicle was spotless. Will use again."</p>
+    <div class="author">
+        <span class="avatar">A</span>
+        <div>
+            <b>Ananya S.</b>
+            <small>Delhi</small>
+        </div>
+    </div>
+</div>
+
+<div class="testimonial">
+    <div class="stars">★★★★★</div>
+    <p>"Loved the bike rental experience. Easy pickup, flexible dates, and friendly support. Highly recommended."</p>
+    <div class="author">
+        <span class="avatar">R</span>
+        <div>
+            <b>Rahul V.</b>
+            <small>Bangalore</small>
+        </div>
+    </div>
+</div>
+
+<div class="testimonial">
+    <div class="stars">★★★★☆</div>
+    <p>"Scooter rental for city errands was super convenient. Transparent pricing with no hidden charges."</p>
+    <div class="author">
+        <span class="avatar">P</span>
+        <div>
+            <b>Priya M.</b>
+            <small>Mumbai</small>
+        </div>
+    </div>
+</div>
+
+</div>
+
+</section>
+
 <!-- BOTTOM CTA -->
 
 <section class="bottom-cta">
@@ -940,6 +1142,19 @@ Find your vehicle →
 </section>
 
 </main>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+<script>
+const btn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) btn.classList.add('show');
+    else btn.classList.remove('show');
+});
+btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+const dateInput = document.getElementById('quickDate');
+if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
+</script>
 
 <!-- FOOTER -->
 
